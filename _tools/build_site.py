@@ -36,7 +36,7 @@ LINKS = {
     "bidmate": [("gh", "https://github.com/eunnamahn/bidmate-rfp-rag"), ("play", "https://youtu.be/vdpqzdG4k2I")],
     "adstudio": [("gh", "https://github.com/eunnamahn/ad-creative-studio"), ("play", "https://youtu.be/dgjC8w8YQi8"), ("play", "https://youtu.be/k3lqPzKlClQ", "video2")],
     "pillscope": [("gh", "https://github.com/eunnamahn/OralMedicineImageDetection")],
-    "scibert": [],
+    "scibert": [("doc", "{up}assets/papers/IST597_course_report_2019.pdf", "report")],
 }
 TAGS = {
     "savers": ["FastAPI", "Docker Compose", "AWS EC2", "Vercel", "FCM", "pytest"],
@@ -195,7 +195,7 @@ KO = {
             decs=[("점수가 부풀지 않게 split부터", "촬영 옵션만 다른 비슷한 사진이 학습과 검증에 나뉘어 들어가면 점수가 실제보다 높게 나옵니다.", "비슷한 사진을 같은 split으로 묶었습니다.", "검증 점수를 믿고 모델을 비교할 수 있게 됐습니다."),
                   ("데이터가 적은 알약을 직접 늘린다", "한 번도 찾지 못하는 희귀 알약이 있었습니다.", "데이터가 적은 알약을 오려 붙이고, 인터넷 알약 이미지를 대회 배경에 합성했습니다.", "학습 이미지가 1,026장이 됐고 희귀 알약까지 탐지했습니다.")],
             limit="모델마다 학습 이미지 수가 달라(1,116 / 1,206 / 186장) 모델 비교는 통제된 비교가 아닙니다."),
-        "scibert": dict(title="생의학 초록 문장 분류", sub="BERT와 SciBERT 임베딩 비교", when="2019.09 – 2019.12", org="Penn State IST 597 딥러닝 수업", team="2인 팀(동일 기여)", role="임베딩 교체 실험", year="2019",
+        "scibert": dict(title="생의학 초록 문장 분류", sub="BERT와 SciBERT 임베딩 비교", when="2019.09 – 2019.12", org="Penn State IST 597 딥러닝 수업", team="2인 팀(동일 기여)", role="임베딩 교체 실험", year="2019", report="수업 프로젝트 보고서 (미출판, PDF)",
             desc="논문 초록 문장이 배경, 방법, 결과 중 무엇인지 분류하는 모델의 임베딩만 SciBERT로 바꿔, 어휘 수 1/175로 정확도를 유지했습니다.",
             short="SciBERT 임베딩으로 바꿔 어휘 수 1/175로 정확도 유지 (92.35% → 92.43%)",
             lead="생의학 논문 초록 대부분은 구조가 없어 연구자가 방법이나 결과만 골라 읽기 어렵습니다. 기존 문장 분류 모델(HSLN)은 그대로 두고 단어 임베딩만 Word2Vec에서 BERT와 SciBERT로 바꿔 비교했습니다. 지도 C. Lee Giles 교수.",
@@ -336,7 +336,7 @@ EN = {
             decs=[("Fix the split before trusting the score", "Near-duplicate shots split across training and validation inflate the score.", "Grouped near-duplicate shots into the same split.", "Validation scores became trustworthy enough to compare models."),
                   ("Grow the rare pills directly", "Some rare pills were never detected.", "Cropped and pasted under-represented pills and composited web pill images onto the competition background.", "The training set grew to 1,026 images and the rare pills became detectable.")],
             limit="Training-set sizes differed by model (1,116 / 1,206 / 186 images), so the model comparison is not controlled."),
-        "scibert": dict(title="Biomedical abstract sentence classification", sub="BERT vs. SciBERT embeddings", when="Sep – Dec 2019", org="Penn State IST 597 Foundations of Deep Learning", team="Team of 2 (equal contribution)", role="Embedding experiments", year="2019",
+        "scibert": dict(title="Biomedical abstract sentence classification", sub="BERT vs. SciBERT embeddings", when="Sep – Dec 2019", org="Penn State IST 597 Foundations of Deep Learning", team="Team of 2 (equal contribution)", role="Embedding experiments", year="2019", report="Course project report (unpublished, PDF)",
             desc="Swapped only the embeddings of a classifier that labels abstract sentences as background, methods or results, keeping accuracy with a 175× smaller vocabulary.",
             short="Swapped Word2Vec for SciBERT embeddings and kept accuracy with 1/175 of the vocabulary (92.35% → 92.43%)",
             lead="Most biomedical abstracts are unstructured, so readers cannot jump to the methods or results they need. Keeping the HSLN sentence classifier as is, we replaced only the word embeddings, from Word2Vec to BERT and SciBERT. Advised by Dr. C. Lee Giles.",
@@ -559,7 +559,7 @@ def detail(L, pid):
     i = ORDER.index(pid)
     pv = ORDER[i - 1] if i > 0 else None
     nx = ORDER[i + 1] if i + 1 < len(ORDER) else None
-    links = "".join(f'<a class="pill{" dark" if l[0]=="gh" else ""}" href="{l[1]}">{ICON[l[0]]}{link_label(L, pid, l)}</a>' for l in LINKS[pid])
+    links = "".join(f'<a class="pill{" dark" if l[0]=="gh" else ""}" href="{l[1].replace('{up}', up)}">{ICON[l[0]]}{link_label(L, pid, l)}</a>' for l in LINKS[pid])
     code = ""
     if pid in CODE:
         i_lab = 0 if L["lang"] == "ko" else 1
