@@ -36,7 +36,7 @@ LINKS = {
     "bidmate": [("gh", "https://github.com/eunnamahn/bidmate-rfp-rag"), ("play", "https://youtu.be/vdpqzdG4k2I")],
     "adstudio": [("gh", "https://github.com/eunnamahn/ad-creative-studio"), ("play", "https://youtu.be/dgjC8w8YQi8"), ("play", "https://youtu.be/k3lqPzKlClQ", "video2")],
     "pillscope": [("gh", "https://github.com/eunnamahn/OralMedicineImageDetection")],
-    "scibert": [("doc", "{up}assets/papers/IST597_course_report_2019.pdf", "report")],
+    "scibert": [],
 }
 TAGS = {
     "savers": ["FastAPI", "Docker Compose", "AWS EC2", "Vercel", "FCM", "pytest"],
