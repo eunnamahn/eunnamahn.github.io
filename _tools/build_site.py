@@ -64,21 +64,21 @@ CODE = {  # (KO label, EN label, url) — same links as the GitHub profile READM
     "adstudio": [("평가 기준 문서 (eval/eval_criteria.md)", "Evaluation criteria (eval/eval_criteria.md)", "https://github.com/eunnamahn/ad-creative-studio/blob/main/eval/eval_criteria.md")],
     "pillscope": [("COCO → YOLO 파이프라인, EDA, 전처리, 증강 노트북 (members/eunnam)", "COCO → YOLO pipeline, EDA, preprocessing and augmentation notebooks (members/eunnam)", "https://github.com/eunnamahn/OralMedicineImageDetection/tree/main/members/eunnam")],
 }
-ORDER = ["savers", "bidmate", "pillscope", "adstudio", "scibert"]
+ORDER = ["bidmate", "savers", "pillscope", "adstudio", "scibert"]
 
 # ---------------------------------------------------------------- Korean
 KO = {
     "lang": "ko", "title": "안은남 | AI 엔지니어",
-    "desc": "수학적 모델링 연구 역량으로 LLM과 RAG의 성능 문제를 측정하고 원인을 찾아 고치는 AI 엔지니어 안은남입니다.",
+    "desc": "수학 모델링 연구 역량으로 RAG를 만들고, 평가 코드로 답의 품질을 끝까지 끌어올리는 AI 엔지니어 안은남입니다.",
     "skip": "본문으로 건너뛰기",
     "hello": "안녕하세요, 안은남입니다",
-    "tagline": "수학적 모델링 연구 역량으로 LLM과 RAG의 성능 문제를 측정하고 원인을 찾아 고치는 AI 엔지니어",
+    "tagline": "수학 모델링 연구 역량으로 RAG를 만들고, 평가 코드로 답의 품질을 끝까지 끌어올리는 AI 엔지니어",
     "resume": ("이력서", "resume.pdf"), "other_lang": ("English", "en/"), "other_code": "EN",
     "photo_alt": "안은남 프로필 사진",
     "about_h": "소개",
     "about": [
-        "미국 대학원에서 석유공학을 연구하며 해석해, 인공신경망 대리 모델, 시계열 예측 모델을 만들고 검증했고, 지금은 <b>LLM과 RAG의 답을 측정하는 평가 코드</b>를 만듭니다.",
-        "SAVERS에서는 챗봇이 거절해야 할 질문에 답하는 결함을 찾아 검색 단계까지 추적했고, 입찰메이트에서는 점수를 막던 골든셋 오류와 근거 잘림을 찾아 고쳤습니다. 영어 발표와 문서 작성이 자유롭습니다 (TOEIC 985).",
+        "미국 대학원에서 해석해 유도, 실험계획법, 신경망 대리 모델 같은 수학적 모델링으로 시뮬레이터를 만들고 검증했고, 지금은 <b>RAG 파이프라인과 평가 코드</b>를 만듭니다. 점수가 막히면 모델보다 데이터와 설정부터 의심해 원인을 찾습니다.",
+        "입찰메이트에서는 점수를 막던 골든셋 오류와 근거 잘림을 찾아 고쳤고, SAVERS에서는 챗봇이 거절해야 할 질문에 답하는 결함을 찾아 검색 단계까지 추적했습니다. 영어 발표와 문서 작성이 자유롭습니다 (TOEIC 985).",
     ],
     "proj_tag": "프로젝트", "proj_h": "만들고 검증한 것들",
     "proj_p": "수상한 해커톤 프로젝트와 부트캠프 팀 프로젝트입니다. 카드를 누르면 문제와 결정, 결과를 정리한 글로 이어집니다.",
@@ -156,7 +156,7 @@ KO = {
                   ("답할 때와 거절할 때를 모두 잰다", "근거 일치 지표만 보면 엉뚱한 근거로 답하는 실패가 드러나지 않습니다.", "답해야 할 질문 28건과 거절해야 할 대조군 6건으로 거절 프로브를 만들어 양쪽을 따로 쟀습니다.", "불필요한 거절은 1/28로 낮았지만 대조군 6건에는 모두 답했습니다. 원인이 검증기가 아니라 앞단 검색에 있음을 추적하고 재현 방법과 함께 문서로 남겼습니다."),
                   ("팀원이 빠진 뒤 최소 기능부터", "개발 도중 팀원이 중도 하차해, 남은 4명이 맡은 일을 다시 나눠야 했습니다.", "웹푸시 실발송, 침수 회피 경로, 보호자 확인을 먼저 만들고 공공 API 실시간 수집은 대회 이후 과제로 미뤘습니다.", "리뷰를 거친 코드 변경 240여 건을 합쳐 기간 안에 완성했고, 326팀 중 공동 3위로 고용노동부장관상을 받았습니다.")],
             limit="35/35와 12/12는 미리 쓴 정답과 오답 문장을 채점에 직접 넣어 잰 값입니다. 거절 프로브를 잴 때 생성기는 근거 문장을 그대로 옮기는 오프라인 스텁이었으므로, 실제 생성 모델을 붙인 뒤 다시 재야 합니다."),
-        "bidmate": dict(title="입찰메이트", sub="공공 RFP 문서 RAG 질의응답", when="2026.06 – 2026.07", org="코드잇 스프린트 팀 프로젝트", team="5인 팀", role="평가 담당",
+        "bidmate": dict(title="입찰메이트", sub="공공 RFP 문서 RAG 질의응답", when="2026.06 – 2026.07", org="코드잇 스프린트 팀 프로젝트", team="5인 팀", role="평가 파이프라인, 전처리 실험, 추천 API 개발",
             desc="공공기관 제안요청서 100건에서 근거를 달아 답하고 문서에 없는 질문은 거절하는 RAG 챗봇입니다. 95문항 골든셋과 채점기를 만들고, 점수를 막던 골든셋 오류와 근거 잘림을 찾아 고쳤습니다.",
             lead="수십 쪽짜리 HWP와 PDF가 섞인 공공 RFP에서 입찰 담당자가 답의 근거를 바로 확인할 수 있게, 출처를 달아 답하고 문서로 답할 수 없는 질문은 거절하는 챗봇입니다. 외부 LLM API 없이 직접 띄운 오픈 모델로 동작합니다.",
             flow=[("doc", "RFP 100건", "HWP와 PDF 전처리"), ("search", "검색", "KURE-v1, k=4"), ("check", "근거 달린 답", "없으면 거절")], flow_tag="",
@@ -210,16 +210,16 @@ KO = {
 # ---------------------------------------------------------------- English
 EN = {
     "lang": "en", "title": "Eunnam Ahn | AI Engineer",
-    "desc": "AI engineer using mathematical modeling to measure LLM/RAG performance problems and fix their root causes.",
+    "desc": "AI engineer using math-modeling research to build RAG and raise answer quality with evaluation code.",
     "skip": "Skip to content",
     "hello": "Hi, I'm Eunnam Ahn",
-    "tagline": "AI engineer using mathematical modeling to measure LLM/RAG performance problems and fix their root causes",
+    "tagline": "AI engineer using math-modeling research to build RAG and raise answer quality with evaluation code",
     "resume": ("Resume", "../resume_en.pdf"), "other_lang": ("한국어", "../"), "other_code": "KO",
     "photo_alt": "Photo of Eunnam Ahn",
     "about_h": "About",
     "about": [
-        "In graduate research at Penn State I built and validated analytical solutions, neural-network surrogates and time-series forecasting models; now I write <b>evaluation code that measures whether LLM and RAG answers are right</b>.",
-        "On SAVERS I traced a chatbot that answered questions it should refuse back to retrieval, and on BidMate I found and fixed the golden-set errors and evidence truncation holding scores down. Fluent in English presentation and writing (TOEIC 985).",
+        "At Penn State I built and validated reservoir simulators with mathematical modeling (analytical solutions, design of experiments, neural-network surrogates); now I build <b>RAG pipelines and the evaluation code around them</b>. When scores stall, I check the data and settings before the model.",
+        "On BidMate I found and fixed the golden-set errors and evidence truncation holding scores down, and on SAVERS I traced a chatbot that answered questions it should refuse back to retrieval. Fluent in English presentation and writing (TOEIC 985).",
     ],
     "proj_tag": "Projects", "proj_h": "What I built and tested",
     "proj_p": "An award-winning hackathon project and bootcamp team projects. Each card opens a write-up of the problem, the decisions and the results.",
@@ -297,7 +297,7 @@ EN = {
                   ("Measure both answering and refusing", "Grounding scores alone miss answers built on unrelated evidence.", "A refusal probe with 28 questions that should be answered and 6 controls that should be refused measured both directions separately.", "Wrong refusals were low at 1/28, but all 6 controls were answered. I traced the cause to retrieval rather than the verifier and documented it with steps to reproduce."),
                   ("After teammates left, ship the minimum first", "Teammates left mid-development, and the remaining four had to split the work again.", "Real web-push sending, flood-avoiding routes and guardian check-in came first; real-time public-API ingestion was moved to after the competition.", "We merged about 240 reviewed code changes, finished on time and won the Minister of Employment and Labor Award, joint 3rd of 326 teams.")],
             limit="35/35 and 12/12 come from feeding pre-written correct and adversarial answers straight into scoring. During the refusal probe the generator was an offline stub that copies evidence sentences, so the numbers must be re-measured with a real model."),
-        "bidmate": dict(title="BidMate", sub="RAG Q&amp;A for public RFP documents", when="Jun – Jul 2026", org="Codeit Sprint team project", team="Team of 5", role="Evaluation",
+        "bidmate": dict(title="BidMate", sub="RAG Q&amp;A for public RFP documents", when="Jun – Jul 2026", org="Codeit Sprint team project", team="Team of 5", role="Evaluation pipeline, preprocessing experiments, recommendation API",
             desc="A RAG chatbot that answers questions about 100 public RFPs with cited evidence and refuses what the documents cannot answer. I built the 95-question golden set and scorers, and found and fixed the golden-set errors and evidence truncation holding scores down.",
             lead="Public RFPs mix long HWP and PDF files. BidMate lets bid managers see where each answer comes from: it cites the source and refuses questions the documents cannot answer, running on self-hosted open models with no external LLM API.",
             flow=[("doc", "100 RFPs", "HWP and PDF parsing"), ("search", "Retrieval", "KURE-v1, k=4"), ("check", "Cited answer", "or refusal")], flow_tag="",
