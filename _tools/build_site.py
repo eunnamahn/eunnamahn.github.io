@@ -36,7 +36,7 @@ LINKS = {
     "bidmate": [("gh", "https://github.com/eunnamahn/bidmate-rfp-rag"), ("play", "https://youtu.be/vdpqzdG4k2I")],
     "adstudio": [("gh", "https://github.com/eunnamahn/ad-creative-studio"), ("play", "https://youtu.be/dgjC8w8YQi8"), ("play", "https://youtu.be/k3lqPzKlClQ", "video2")],
     "pillscope": [("gh", "https://github.com/eunnamahn/OralMedicineImageDetection")],
-    "agent": [("gh", "https://github.com/eunnamahn/rfp-checklist-agent"), ("doc", "https://eunnamahn.github.io/demos/rfp-checklist-agent/", "demo_site"), ("play", "https://eunnamahn.github.io/demos/rfp-checklist-agent/demo.mp4")],
+    "agent": [("gh", "https://github.com/eunnamahn/rfp-checklist-agent"), ("doc", "https://eunnamahn.github.io/demos/rfp-checklist-agent/", "demo_site"), ("play", "https://youtu.be/RhIaS2hnC14")],
     "scibert": [],
 }
 TAGS = {
