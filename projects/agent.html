@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFP 입찰 체크리스트 에이전트: 원문 인용이 붙은 체크리스트 생성 | 안은남</title>
+<meta name="description" content="RFP를 넣으면 에이전트가 도구를 골라 근거를 찾고, 원문 인용과 쪽 번호가 붙은 입찰 체크리스트를 만듭니다. 에이전트 없이 LLM을 한 번 부르는 방식보다 사실 회수율이 0.43에서 0.57로 높았습니다.">
+<link rel="canonical" href="https://eunnamahn.github.io/projects/agent.html">
+<link rel="alternate" hreflang="en" href="https://eunnamahn.github.io/en/projects/agent.html">
+<meta property="og:title" content="RFP 입찰 체크리스트 에이전트: 원문 인용이 붙은 체크리스트 생성 | 안은남">
+<meta property="og:description" content="RFP를 넣으면 에이전트가 도구를 골라 근거를 찾고, 원문 인용과 쪽 번호가 붙은 입찰 체크리스트를 만듭니다. 에이전트 없이 LLM을 한 번 부르는 방식보다 사실 회수율이 0.43에서 0.57로 높았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eunnamahn.github.io/projects/agent.html">
+<meta property="og:image" content="https://eunnamahn.github.io/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="dots"></div>
+<main id="main"><div class="wrap dt">
+ <div class="back"><a class="pill" href="../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>프로젝트 목록</a></div>
+ <h1>RFP 입찰 체크리스트 에이전트: 원문 인용이 붙은 체크리스트 생성</h1>
+ <div class="meta"><span class="num">2026.11 – 2026.12</span> | 개인 프로젝트</div>
+ 
+ <p class="lead">입찰메이트의 공공 RFP와 골든셋을 재사용해 혼자 만든 후속 작업입니다. 질문에 답하는 RAG가 아니라, 문서를 받아 무엇을 확인할지 스스로 정하는 에이전트입니다. 인용문이 그 쪽 원문에 없으면 검증기가 거릅니다.</p>
+ <div class="links"><a class="pill dark" href="https://github.com/eunnamahn/rfp-checklist-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a><a class="pill" href="https://eunnamahn.github.io/demos/rfp-checklist-agent/"><svg viewBox="0 0 24 24" fill="none" stroke="#2f55d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>데모 (저장된 결과 19건)</a><a class="pill" href="https://eunnamahn.github.io/demos/rfp-checklist-agent/demo.mp4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>시연 영상 38초</a></div>
+ <div class="hr"></div>
+ 
+ <h2>내가 맡은 일</h2>
+ <dl class="kv"><dt>역할</dt><dd>설계, 구현, 평가</dd><dt>기간</dt><dd class="num">2026.11 – 2026.12</dd><dt>팀</dt><dd>1인, 개인 프로젝트</dd></dl>
+ <h3>에이전트</h3><p>검색, 쪽 읽기, 패턴 찾기, 항목 추가 도구를 고르는 tool calling 루프와 인용 검증기</p><h3>평가</h3><p>골든셋 사실 150개로 회수율을 재고, 에이전트 없이 LLM을 한 번 부르는 비교 기준과 문서 단위 부트스트랩으로 비교</p><h3>실험계획법</h3><p>검색 설정 54개(조각 크기, 겹침, 토큰화, 질문 전처리)를 전부 돌리고, 일부만 돌리는 설계가 같은 결론에 닿는지 비교</p>
+ <h3>직접 작성한 코드</h3><p><a href="https://github.com/eunnamahn/rfp-checklist-agent/blob/main/eval/RESULTS.md">평가 결과 (eval/RESULTS.md)</a>, <a href="https://github.com/eunnamahn/rfp-checklist-agent/blob/main/eval/RETRIEVAL_DOE.md">검색 실험계획법 (eval/RETRIEVAL_DOE.md)</a></p>
+ <h2>성과</h2>
+ <div class="mets"><div class="met full"><div class="v num">0.43 → 0.57</div><div class="l">사실 회수율, 비교 기준 → 에이전트</div><div class="bars"><div class="bar"><span>비교 기준</span><i style="width:43%"></i><em>0.43</em></div><div class="bar now"><span>에이전트 v3</span><i style="width:57%"></i><em>0.57</em></div></div><div class="s">차이 +0.15, 문서 단위 부트스트랩 95% 구간 +0.04 ~ +0.27</div></div><div class="met"><div class="v num">6 → 0</div><div class="l">항목 0개로 끝난 문서</div><div class="s">도구 없이 글로만 답하다 단계를 다 쓰던 실패를, 도구 호출 강제로 해결</div></div><div class="met"><div class="v num">12 / 54회</div><div class="l">좋은 검색 설정을 찾은 실행 수</div><div class="s">순차 실험계획법, 200번 반복 모두 성공. 무작위 12회는 81%</div></div></div>
+ <h2>화면</h2>
+ <figure class="shot"><img src="../assets/proj_agent_screen.jpg" alt="결과 화면: 분류별 항목, 원문 인용, 쪽 번호 (경기도 안양시 RFP, 골든셋 사실 5/5)" loading="lazy"><figcaption>결과 화면: 분류별 항목, 원문 인용, 쪽 번호 (경기도 안양시 RFP, 골든셋 사실 5/5)</figcaption></figure>
+ 
+ <h2>구조 결정</h2>
+ <div class="dec"><h3>1. 비교 기준부터 둔다</h3><p><b>왜:</b> 사실 회수율 0.57만으로는 높은지 낮은지 알 수 없었습니다.</p><p><b>바꾼 구조:</b> 에이전트 없이 분류별로 검색해 LLM을 한 번만 부르는 방식을 같은 문서로 돌렸습니다.</p><p><b>결과:</b> 0.43과 비교해 에이전트 구조가 실제로 도움이 된다는 것을 구간과 함께 보였습니다.</p></div><div class="dec"><h3>2. 0점 문서는 로그부터 연다</h3><p><b>왜:</b> v1에서 19개 중 6개 문서가 항목 0개로 끝났습니다.</p><p><b>바꾼 구조:</b> 도구 호출 수를 보니 이 문서들만 8~18번으로 적었고, 글로만 답하다 단계를 다 쓴 것이었습니다.</p><p><b>결과:</b> 매 단계 도구 호출을 강제한 v2에서 0개 문서가 없어졌습니다.</p></div><div class="dec"><h3>3. 채점기도 검사한다</h3><p><b>왜:</b> 문서에 없는 정보를 지어낸 항목이 5건으로 집계됐습니다.</p><p><b>바꾼 구조:</b> 5건을 하나씩 확인하니 낙찰이라는 단어만 보고 잡은 오탐이었습니다.</p><p><b>결과:</b> 규칙을 고치고 모든 버전을 같은 규칙으로 다시 채점했습니다.</p></div>
+ <h2>한계</h2>
+ <p class="limit">v2, v3는 앞 버전 결과를 보고 같은 19개 문서로 다시 쟀으므로, 처음 보는 문서에서는 차이가 줄 수 있습니다. 모델은 가장 작은 Haiku로 돌렸습니다.</p>
+ <div class="chips out" style="margin-top:28px"><span class="chip">Anthropic tool calling</span><span class="chip">BM25</span><span class="chip">FastAPI</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span></div>
+ <div class="pn"><a href="savers.html"><small>이전</small><b>SAVERS</b></a><a class="nx" href="pillscope.html"><small>다음</small><b>PillScope</b></a></div>
+</div></main>
+<footer>© 2026 안은남 | 최종 업데이트 2026년 11월</footer>
+<nav class="dock" aria-label="Navigation">
+  <a href="../" title="홈" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+  <a href="../#projects" title="프로젝트" aria-label="프로젝트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg></a>
+  <span class="sep"></span>
+  <a href="https://github.com/eunnamahn" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+  <a href="../#papers" title="논문" aria-label="논문"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg></a>
+  <a href="mailto:baduk89@hanmail.net" title="이메일" aria-label="이메일"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+  <span class="sep"></span>
+  <a class="lang" href="../en/projects/agent.html" title="English" aria-label="English" lang="en">EN</a>
+  <button type="button" id="theme" title="밝기 전환" aria-label="밝기 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button>
+</nav>
+<script>
+(function(){
+  var b=document.getElementById('theme');
+  b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
+  document.addEventListener('click',function(e){var box=e.target.closest('.arch');if(!box)return;var lb=document.createElement('div');lb.className='lb';lb.innerHTML=box.innerHTML;lb.addEventListener('click',function(){lb.remove()});document.body.appendChild(lb)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.querySelector('.lb');if(lb)lb.remove()}});
+})();
+</script>
+</body>
+</html>
