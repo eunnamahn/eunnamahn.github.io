@@ -77,8 +77,8 @@ KO = {
     "photo_alt": "안은남 프로필 사진",
     "about_h": "소개",
     "about": [
-        "미국 대학원에서 해석해 유도, 실험계획법, 신경망 대리 모델 같은 수학적 모델링으로 시뮬레이터를 만들고 검증했고, 지금은 <b>RAG 파이프라인과 평가 코드</b>를 만듭니다. 점수가 막히면 모델보다 데이터와 설정부터 의심해 원인을 찾습니다.",
-        "입찰메이트에서는 점수를 막던 골든셋 오류와 근거 잘림을 찾아 고쳤고, SAVERS에서는 챗봇이 거절해야 할 질문에 답하는 결함을 찾아 검색 단계까지 추적했습니다. 영어 발표와 문서 작성이 자유롭습니다 (TOEIC 985).",
+        "대학원에서 해석해 유도, 실험계획법, 신경망 대리 모델 같은 수학적 모델링으로 시뮬레이터를 만들고 검증했고, 지금은 <b>RAG 파이프라인과 평가 코드</b>를 만듭니다. 평가 점수가 오르지 않으면 모델을 바꾸기 전에 데이터와 설정부터 점검해 원인을 찾습니다.",
+        "입찰메이트에서는 점수를 막던 골든셋 오류와 근거 잘림을 찾아 고쳤고, SAVERS에서는 챗봇이 거절해야 할 질문에 답하는 결함을 찾아 검색 단계까지 추적했습니다. 미국에서 영어로 강의하고 연구를 발표해 영어 의사소통이 자유롭습니다 (TOEIC 985).",
     ],
     "proj_tag": "프로젝트", "proj_h": "만들고 검증한 것들",
     "proj_p": "수상한 해커톤 프로젝트와 부트캠프 팀 프로젝트입니다. 카드를 누르면 문제와 결정, 결과를 정리한 글로 이어집니다.",
@@ -218,7 +218,7 @@ EN = {
     "photo_alt": "Photo of Eunnam Ahn",
     "about_h": "About",
     "about": [
-        "At Penn State I built and validated reservoir simulators with mathematical modeling (analytical solutions, design of experiments, neural-network surrogates); now I build <b>RAG pipelines and the evaluation code around them</b>. When scores stall, I check the data and settings before the model.",
+        "At Penn State I built and validated reservoir simulators with mathematical modeling (analytical solutions, design of experiments, neural-network surrogates); now I build <b>RAG pipelines and the evaluation code around them</b>. When evaluation scores stop improving, I check the data and settings before changing the model.",
         "On BidMate I found and fixed the golden-set errors and evidence truncation holding scores down, and on SAVERS I traced a chatbot that answered questions it should refuse back to retrieval. Fluent in English presentation and writing (TOEIC 985).",
     ],
     "proj_tag": "Projects", "proj_h": "What I built and tested",
