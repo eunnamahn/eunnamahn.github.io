@@ -36,6 +36,7 @@ LINKS = {
     "bidmate": [("gh", "https://github.com/eunnamahn/bidmate-rfp-rag"), ("play", "https://youtu.be/vdpqzdG4k2I")],
     "adstudio": [("gh", "https://github.com/eunnamahn/ad-creative-studio"), ("play", "https://youtu.be/dgjC8w8YQi8"), ("play", "https://youtu.be/k3lqPzKlClQ", "video2")],
     "pillscope": [("gh", "https://github.com/eunnamahn/OralMedicineImageDetection")],
+    "agent": [("gh", "https://github.com/eunnamahn/rfp-checklist-agent"), ("doc", "https://eunnamahn.github.io/demos/rfp-checklist-agent/", "demo_site"), ("play", "https://eunnamahn.github.io/demos/rfp-checklist-agent/demo.mp4")],
     "scibert": [],
 }
 TAGS = {
@@ -43,6 +44,7 @@ TAGS = {
     "bidmate": ["LangChain", "FAISS", "KURE-v1", "EXAONE 3.5", "Ollama", "RAGAS", "FastAPI"],
     "adstudio": {"ko": ["CLIP 유사도 평가 기준"], "en": ["CLIP similarity evaluation"]},  # only tech from my own role
     "pillscope": ["YOLOv11", "RT-DETRv2", "RF-DETR", "COCO", "WBF"],
+    "agent": ["Anthropic tool calling", "BM25", "FastAPI", "pytest", "GitHub Actions"],
     "scibert": ["TensorFlow", "BiLSTM-CRF", "BERT", "SciBERT"],
 }
 # card thumbnail: ("img", file, style) or ("flow", None, None)
@@ -51,9 +53,10 @@ THUMB = {
     "bidmate": ("flow", None, None),
     "adstudio": ("img", "proj_ad-studio_screen.jpg", "phones"),
     "pillscope": ("img", "proj_pillscope_pred.jpg", "fit"),
+    "agent": ("img", "proj_agent_card.jpg", "fit"),
 }
 SHOT = {"savers": "proj_savers_screens.jpg", "bidmate": "proj_bidmate_screen.jpg", "adstudio": "proj_ad-studio_screen.jpg",
-        "pillscope": "proj_pillscope.jpg", "scibert": "proj_scibert.jpg"}
+        "pillscope": "proj_pillscope.jpg", "scibert": "proj_scibert.jpg", "agent": "proj_agent_screen.jpg"}
 ARCH = {"savers": "arch_savers.jpg", "bidmate": "arch_bidmate.jpg", "adstudio": "arch_adstudio.jpg", "pillscope": "arch_pillscope.jpg"}
 CODE = {  # (KO label, EN label, url) — same links as the GitHub profile README
     "savers": [("평가 코드 (apps/ai-engine/eval)", "Evaluation code (apps/ai-engine/eval)", "https://github.com/eunnamahn/savers-project/tree/main/apps/ai-engine/eval"),
@@ -62,9 +65,11 @@ CODE = {  # (KO label, EN label, url) — same links as the GitHub profile READM
     "bidmate": [("골든셋과 전처리 실험 (experiments/)", "Golden set and preprocessing experiments (experiments/)", "https://github.com/eunnamahn/bidmate-rfp-rag/tree/main/experiments"),
                 ("공고 추천 API (src/recommender.py)", "Recommendation API (src/recommender.py)", "https://github.com/eunnamahn/bidmate-rfp-rag/blob/main/src/recommender.py")],
     "adstudio": [("평가 기준 문서 (eval/eval_criteria.md)", "Evaluation criteria (eval/eval_criteria.md)", "https://github.com/eunnamahn/ad-creative-studio/blob/main/eval/eval_criteria.md")],
+    "agent": [("평가 결과 (eval/RESULTS.md)", "Evaluation results (eval/RESULTS.md)", "https://github.com/eunnamahn/rfp-checklist-agent/blob/main/eval/RESULTS.md"),
+              ("검색 실험계획법 (eval/RETRIEVAL_DOE.md)", "Retrieval design of experiments (eval/RETRIEVAL_DOE.md)", "https://github.com/eunnamahn/rfp-checklist-agent/blob/main/eval/RETRIEVAL_DOE.md")],
     "pillscope": [("COCO → YOLO 파이프라인, EDA, 전처리, 증강 노트북 (members/eunnam)", "COCO → YOLO pipeline, EDA, preprocessing and augmentation notebooks (members/eunnam)", "https://github.com/eunnamahn/OralMedicineImageDetection/tree/main/members/eunnam")],
 }
-ORDER = ["bidmate", "savers", "pillscope", "adstudio", "scibert"]
+ORDER = ["bidmate", "savers", "agent", "pillscope", "adstudio", "scibert"]
 
 # ---------------------------------------------------------------- Korean
 KO = {
@@ -81,7 +86,7 @@ KO = {
         "입찰메이트에서는 점수를 막던 골든셋 오류와 근거 잘림을 찾아 고쳤고, SAVERS에서는 챗봇이 거절해야 할 질문에 답하는 결함을 찾아 검색 단계까지 추적했습니다. 미국에서 영어로 강의하고 연구를 발표해 영어 의사소통이 자유롭습니다 (TOEIC 985).",
     ],
     "proj_tag": "프로젝트", "proj_h": "만들고 검증한 것들",
-    "proj_p": "수상한 해커톤 프로젝트와 부트캠프 팀 프로젝트입니다. 카드를 누르면 문제와 결정, 결과를 정리한 글로 이어집니다.",
+    "proj_p": "수상한 해커톤 프로젝트, 부트캠프 팀 프로젝트, 그 데이터로 이어 간 개인 프로젝트입니다. 카드를 누르면 문제와 결정, 결과를 정리한 글로 이어집니다.",
     "others_h": "그 밖의 프로젝트",
     "paper_tag": "논문", "paper_h": "제1저자로 발표한 논문",
     "papers": [
@@ -184,6 +189,21 @@ KO = {
             decs=[("제품이 바뀌면 광고가 아니다", "생성 모델은 배경을 바꾸면서 제품 모양이나 라벨까지 바꿀 수 있습니다.", "원본 제품을 생성한 배경 위에 합성해 제품을 지키고, 제품 영역의 CLIP 유사도가 0.85 이상인지 검사한 뒤 사람이 다시 확인하게 했습니다.", "대표 조합 4건이 모두 통과했습니다."),
                   ("사람이 승인한 것만 게시", "자동으로 만든 결과를 그대로 올리면 잘못된 광고가 나갈 수 있습니다.", "사람이 승인한 이미지만 13초 쇼츠로 만들어 YouTube에 예약 게시하게 했습니다.", "팀 자동화 테스트 486건을 통과했습니다.")],
             limit="정밀 이미지 비교(SSIM)와 블라인드 사람 평가는 하지 못해, 다음 단계 과제로 보고서에 적었습니다."),
+        "agent": dict(title="RFP 입찰 체크리스트 에이전트", sub="원문 인용이 붙은 체크리스트 생성", when="2026.11 – 2026.12", org="개인 프로젝트", team="1인", role="설계, 구현, 평가",
+            desc="RFP를 넣으면 에이전트가 도구를 골라 근거를 찾고, 원문 인용과 쪽 번호가 붙은 입찰 체크리스트를 만듭니다. 에이전트 없이 LLM을 한 번 부르는 방식보다 사실 회수율이 0.43에서 0.57로 높았습니다.",
+            lead="입찰메이트의 공공 RFP와 골든셋을 재사용해 혼자 만든 후속 작업입니다. 질문에 답하는 RAG가 아니라, 문서를 받아 무엇을 확인할지 스스로 정하는 에이전트입니다. 인용문이 그 쪽 원문에 없으면 검증기가 거릅니다.",
+            demo_site="데모 (저장된 결과 19건)", video="시연 영상 38초",
+            shot="결과 화면: 분류별 항목, 원문 인용, 쪽 번호 (경기도 안양시 RFP, 골든셋 사실 5/5)",
+            work=[("에이전트", "검색, 쪽 읽기, 패턴 찾기, 항목 추가 도구를 고르는 tool calling 루프와 인용 검증기"),
+                  ("평가", "골든셋 사실 150개로 회수율을 재고, 에이전트 없이 LLM을 한 번 부르는 비교 기준과 문서 단위 부트스트랩으로 비교"),
+                  ("실험계획법", "검색 설정 54개(조각 크기, 겹침, 토큰화, 질문 전처리)를 전부 돌리고, 일부만 돌리는 설계가 같은 결론에 닿는지 비교")],
+            mets=[dict(v="0.43 → 0.57", l="사실 회수율, 비교 기준 → 에이전트", bars=[("비교 기준", 43, "0.43"), ("에이전트 v3", 57, "0.57")], s="차이 +0.15, 문서 단위 부트스트랩 95% 구간 +0.04 ~ +0.27", full=True),
+                  dict(v="6 → 0", l="항목 0개로 끝난 문서", s="도구 없이 글로만 답하다 단계를 다 쓰던 실패를, 도구 호출 강제로 해결"),
+                  dict(v="12 / 54회", l="좋은 검색 설정을 찾은 실행 수", s="순차 실험계획법, 200번 반복 모두 성공. 무작위 12회는 81%")],
+            decs=[("비교 기준부터 둔다", "사실 회수율 0.57만으로는 높은지 낮은지 알 수 없었습니다.", "에이전트 없이 분류별로 검색해 LLM을 한 번만 부르는 방식을 같은 문서로 돌렸습니다.", "0.43과 비교해 에이전트 구조가 실제로 도움이 된다는 것을 구간과 함께 보였습니다."),
+                  ("0점 문서는 로그부터 연다", "v1에서 19개 중 6개 문서가 항목 0개로 끝났습니다.", "도구 호출 수를 보니 이 문서들만 8~18번으로 적었고, 글로만 답하다 단계를 다 쓴 것이었습니다.", "매 단계 도구 호출을 강제한 v2에서 0개 문서가 없어졌습니다."),
+                  ("채점기도 검사한다", "문서에 없는 정보를 지어낸 항목이 5건으로 집계됐습니다.", "5건을 하나씩 확인하니 낙찰이라는 단어만 보고 잡은 오탐이었습니다.", "규칙을 고치고 모든 버전을 같은 규칙으로 다시 채점했습니다.")],
+            limit="v2, v3는 앞 버전 결과를 보고 같은 19개 문서로 다시 쟀으므로, 처음 보는 문서에서는 차이가 줄 수 있습니다. 모델은 가장 작은 Haiku로 돌렸습니다."),
         "pillscope": dict(title="PillScope", sub="경구약제 이미지 객체 탐지", when="2026.04 – 2026.05", org="코드잇 스프린트 팀 프로젝트", team="5인 팀", role="팀장, PM, 모델 실험",
             desc="생김새가 비슷한 알약 56종을 사진에서 찾아 구별하는 객체 탐지 모델입니다. 학습 이미지 186장과 51배 클래스 불균형을 증강과 누수 방지 split으로 풀었습니다.",
             lead="3~4개가 함께 찍힌 사진에서 각 알약의 위치를 찾고 56종 중 품목을 맞히는 모델입니다. 학습 이미지는 186장, 클래스 불균형은 51배(153장 대 3장)였습니다.",
@@ -222,7 +242,7 @@ EN = {
         "On BidMate I found and fixed the golden-set errors and evidence truncation holding scores down, and on SAVERS I traced a chatbot that answered questions it should refuse back to retrieval. Fluent in English presentation and writing (TOEIC 985).",
     ],
     "proj_tag": "Projects", "proj_h": "What I built and tested",
-    "proj_p": "An award-winning hackathon project and bootcamp team projects. Each card opens a write-up of the problem, the decisions and the results.",
+    "proj_p": "An award-winning hackathon project, bootcamp team projects, and a solo follow-up built on their data. Each card opens a write-up of the problem, the decisions and the results.",
     "others_h": "Other projects",
     "paper_tag": "Publications", "paper_h": "First-author papers",
     "papers": [
@@ -325,6 +345,21 @@ EN = {
             decs=[("If the product changes, it is not an ad", "Generative models can alter a product's shape or label while changing the background.", "The original product is composited onto the generated background, checked for masked-region CLIP similarity ≥ 0.85, then reviewed by a person.", "All 4 representative cases passed."),
                   ("Publish only what a person approved", "Posting generated results automatically could put out a wrong ad.", "Only human-approved images become 13-second Shorts scheduled to YouTube.", "The team's 486 automated tests passed.")],
             limit="No pixel-level comparison (SSIM) or blind human evaluation yet; both are listed as next steps in the report."),
+        "agent": dict(title="RFP Checklist Agent", sub="Evidence-cited bid checklists", when="Nov – Dec 2026", org="Solo project", team="Solo", role="Design, build, evaluation",
+            desc="Given an RFP, the agent picks tools to find evidence and builds a bid checklist with verbatim quotes and page numbers. Fact recall rose from 0.43 with a single LLM call to 0.57 with the agent.",
+            lead="A solo follow-up that reuses BidMate's public RFPs and golden set. Instead of answering questions, the agent decides what to check in a document. A verifier drops any item whose quote is not on the cited page.",
+            demo_site="Demo (19 saved results)", video="Demo video 38 s",
+            shot="Result page: items by category with verbatim quotes and pages (Anyang RFP, golden-set facts 5/5)",
+            work=[("Agent", "Tool-calling loop over search, page reading, pattern finding and add-item tools, with a quote verifier"),
+                  ("Evaluation", "Fact recall over 150 golden-set facts, compared with a no-agent single-call baseline using document-level bootstrap"),
+                  ("Design of experiments", "Ran all 54 retrieval settings and checked whether partial designs reach the same answer")],
+            mets=[dict(v="0.43 → 0.57", l="Fact recall, baseline → agent", bars=[("Baseline", 43, "0.43"), ("Agent v3", 57, "0.57")], s="Gain +0.15, document-level bootstrap 95% CI +0.04 to +0.27", full=True),
+                  dict(v="6 → 0", l="Documents with no items", s="The model answered in text until steps ran out; forcing tool calls fixed it"),
+                  dict(v="12 / 54 runs", l="Runs to find a near-best retrieval setting", s="Sequential design succeeded in all 200 repeats; 12 random runs: 81%")],
+            decs=[("Set a baseline first", "A fact recall of 0.57 alone says nothing about whether the agent helps.", "I ran a no-agent baseline: one search per category and a single LLM call, on the same documents.", "Against 0.43, the agent's gain held with a confidence interval."),
+                  ("Open the logs of zero-score documents", "In v1, 6 of 19 documents ended with no items.", "Only those documents had 8 to 18 tool calls: the model answered in text until it ran out of steps.", "Forcing a tool call each step removed every empty document in v2."),
+                  ("Check the scorer too", "Five items were counted as made up.", "Each one turned out to be a false positive triggered by the word for 'winning bid'.", "I fixed the rule and rescored every version with it.")],
+            limit="v2 and v3 were fixed after seeing earlier results and measured on the same 19 documents, so the gap may shrink on unseen RFPs. All runs used the smallest model, Haiku."),
         "pillscope": dict(title="PillScope", sub="Object detection for oral medication images", when="Apr – May 2026", org="Codeit Sprint team project", team="Team of 5", role="Team lead, PM, Model experiments",
             desc="An object detector that finds and tells apart 56 look-alike pills in photos. Augmentation and leakage-proof splits handled only 186 training images and a 51× class imbalance.",
             lead="The model locates each pill in photos of 3–4 pills and names it among 56 classes. There were 186 training images and a 51× class imbalance (153 vs. 3).",
@@ -432,7 +467,7 @@ def card(L, pid, depth):
     else:
         vis = f'<div class="vis img {style}" style="position:absolute;inset:0;height:auto"><img src="{up}assets/{img}" alt="{p["title"]}" loading="lazy"></div>'
     kinds = list(dict.fromkeys(l[0] for l in LINKS[pid]))
-    minis = "".join(f'<span class="mini">{ICON[k]}{"GitHub" if k=="gh" else ("시연" if L["lang"]=="ko" else "Demo")}</span>' for k in kinds)
+    minis = "".join(f'<span class="mini">{ICON[k]}{"GitHub" if k=="gh" else (("데모" if L["lang"]=="ko" else "Demo") if k=="doc" else ("시연" if L["lang"]=="ko" else "Video"))}</span>' for k in kinds)
     award = f'<span class="award">{p["award"]}</span>' if p.get("award") else ""
     tags = "".join(f'<span class="chip">{t}</span>' for t in tags_for(pid, L))
     return f"""<a class="card" href="projects/{pid}.html">
@@ -464,7 +499,7 @@ def home(L, prefix):
     canon = "en/" if L["lang"] == "en" else ""
     alt = "" if L["lang"] == "en" else "en/"
     lang_href = L["other_lang"][1]
-    cards = "\n".join(card(L, pid, depth) for pid in ORDER[:4])
+    cards = "\n".join(card(L, pid, depth) for pid in ORDER if pid != "scibert")
     sp = L["P"]["scibert"]
     others = oi(1, sp["title"], sp["short"], sp["year"], f"projects/scibert.html")
     papers = "".join(oi(i + 1, *p[:2], p[3], p[2]) for i, p in enumerate(L["papers"]))
