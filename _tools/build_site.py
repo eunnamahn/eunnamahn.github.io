@@ -111,7 +111,7 @@ KO = {
     "misc": [
         ("강의와 활동", [
             ("대학원 학생회 공동회장", "2019 – 2024", "College of Earth and Mineral Sciences, Penn State"),
-            ("대학원 강의조교", "2016.11 – 2024.12", "Penn State 학부 수업을 영어로 강의와 지도"),
+            ("대학원 강의조교", "2016.08 – 2024.12", "Penn State 학부 수업을 영어로 강의와 지도"),
             ("한국석유공사 베트남 사무소 해외 인턴십", "2013.06 – 2013.08", "8주, 산업통상자원부 자원개발특성화대학 사업 선발"),
         ]),
         ("교육과 자격", [
@@ -268,7 +268,7 @@ EN = {
     "misc": [
         ("Teaching &amp; activities", [
             ("Co-chair, EMS Graduate Student Council", "2019 – 2024", "College of Earth and Mineral Sciences, Penn State"),
-            ("Graduate Teaching Assistant", "Nov 2016 – Dec 2024", "Taught Penn State undergraduate courses in English"),
+            ("Graduate Teaching Assistant", "Aug 2016 – Dec 2024", "Taught Penn State undergraduate courses in English"),
             ("Overseas internship, KNOC Vietnam Office", "Jun – Aug 2013", "8 weeks, selected through the Ministry of Trade, Industry and Energy resource-development university program"),
         ]),
         ("Training &amp; certifications", [
